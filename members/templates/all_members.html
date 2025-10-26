@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'myglobal.css' %}">
+    <title>TENNIS CLUB</title>
+</head>
+<body>
+    <!-- <h2>Liste des membres du club</h2> -->
+    <div class="mycard">
+        <h2 class="text-center">Membres du club Tennis</h2>
+        <ul>
+            {% for member in record %}
+                <li onclick="window.location = 'details/{{ member.id }}'">{{ member.firstname }} {{ member.lastname }} </li>
+            {% endfor %}
+        </ul>
+    </div>
+    <p>Return to Home page <a href="/">HOME</a></p> 
+</body>
+</html>
